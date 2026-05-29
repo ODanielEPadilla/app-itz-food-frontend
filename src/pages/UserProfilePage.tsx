@@ -1,4 +1,4 @@
-import UserProfileForm from '../../forms/user-profile-form/UserProfileForm';
+import UserProfileForm from '../forms/user-profile-form/UserProfileForm';
 import { useUpdateUser,useGetUser } from "@/api/UserApi";
 import LoadingButton from '@/components/LoadingButton';
 import { toast } from 'sonner';

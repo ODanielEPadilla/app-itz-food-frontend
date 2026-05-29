@@ -22,29 +22,45 @@ export type UserFormData = z.infer<typeof formSchema>;
 type Props = {
     onSave: (userProfileData: UserFormData) => void;
     getUser: BackEndUser;
+    title?: string;
+    buttonText?: string;
 }
 
-export default function UserProfileForm({ onSave, getUser }: Props) {
+export default function UserProfileForm({
+  onSave,
+  getUser,
+  title = "Perfil del Usuario",
+  buttonText = "Actualizar",
+}: Props) {
 
   const form = useForm<UserFormData>({
     defaultValues: {
-        name: '',
-        address: '',
-        city: '',
-        country: ''
+      email: getUser.email ?? "",
+      name: getUser.name ?? "",
+      address: getUser.address ?? "",
+      city: getUser.city ?? "",
+      country: getUser.country ?? "",
     },
     resolver: zodResolver(formSchema),
     mode: "onSubmit",
-});
+  });
 
-function onSubmit(data: UserFormData) {
-    console.log(JSON.stringify(data));
-    onSave(data);
-}
+  function onSubmit(data: UserFormData) {
+    onSave({
+      ...data,
+      email: data.email || getUser.email,
+    });
+  }
 
-useEffect(() => {
-    form.reset(getUser);
-}, [getUser, form])
+  useEffect(() => {
+    form.reset({
+      email: getUser.email ?? "",
+      name: getUser.name ?? "",
+      address: getUser.address ?? "",
+      city: getUser.city ?? "",
+      country: getUser.country ?? "",
+    });
+  }, [getUser, form]);
 
     return (
         <Card>
@@ -54,8 +70,7 @@ useEffect(() => {
                 className='space-y-4 bg-gray-50 rounded-lg md:p-10'
             >
             <CardHeader>
-                <CardTitle>Perfil del Usuario
-                </CardTitle>
+                <CardTitle>{title}</CardTitle>
             <CardDescription>
                 Consulta y cambia la informacion de tu perfil aqui
             </CardDescription>
@@ -68,12 +83,13 @@ useEffect(() => {
                         render={({ field, fieldState }) => (
                             <Field data-invalid={fieldState.invalid}>
                                 <FieldLabel>Email</FieldLabel>
-                                <Input 
-                                   {...field} disabled
+                                <Input
+                                   {...field}
+                                   readOnly
                                    id="email"
                                    aria-invalid={fieldState.invalid}
                                    placeholder="Ingresa tu email"
-                                   className='bg-white'
+                                   className="bg-white"
                                 />
                                 { fieldState.invalid && (
                                     <FieldError
@@ -205,7 +221,7 @@ useEffect(() => {
                         form="user-profile-form"
                         className="bg-orange-500 text-white"
                         >
-                            Actualizar
+                            {buttonText}
                         </Button>
                     </Field>
                 </CardFooter>

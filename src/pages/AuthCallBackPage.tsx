@@ -4,24 +4,44 @@ import { useEffect, useRef } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
 
 export default function AuthCallBackPage() {
-    const navigate = useNavigate();
-    const location = useLocation();
-    const { user } = useAuth0();
-    const createUserRequest = useCreateUser();
-    const hasCreatedUser = useRef(false);
+  const navigate = useNavigate();
+  const location = useLocation();
+  const { user, isAuthenticated } = useAuth0();
+  const createUserRequest = useCreateUser();
+  const hasCreatedUser = useRef(false);
 
-    const appState = location.state as { returnTo?: string };
+  const appState = location.state as { returnTo?: string } | null;
 
-    useEffect(() => {
-        if (user?.sub && user?.email && !hasCreatedUser.current) {
-            createUserRequest.mutate({ auth0Id: user.sub, email: user.email }, {
-                onSuccess: () => {
-                    navigate(appState?.returnTo ?? '/user-profile');
-                }
-            });
-            hasCreatedUser.current = true;
-        }
-    }, [createUserRequest, navigate, user, appState]);
+  useEffect(() => {
+    if (!isAuthenticated || !user?.sub || !user?.email) {
+      return;
+    }
 
-    return <div>Loading</div>;
+    if (hasCreatedUser.current) {
+      return;
+    }
+
+    hasCreatedUser.current = true;
+
+    createUserRequest.mutate(
+      {
+        auth0Id: user.sub,
+        email: user.email,
+      },
+      {
+        onSuccess: () => {
+          navigate(appState?.returnTo ?? "/manage-restaurant", {
+            replace: true,
+          });
+        },
+        onError: () => {
+          navigate("/manage-restaurant", {
+            replace: true,
+          });
+        },
+      }
+    );
+  }, [isAuthenticated, user, createUserRequest, navigate, appState]);
+
+  return <div>Loading...</div>;
 }

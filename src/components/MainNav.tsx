@@ -13,7 +13,7 @@ export default function MainNav(){
         <Button variant="ghost"
                 className="font-bold hover:text-orange-500
                                hover:bg-white"
-                onClick={ async ()=> await loginWithRedirect({ appState: { returnTo: '/user-profile' } }) }
+                onClick={ async ()=> await loginWithRedirect({ appState: { returnTo: '/manage-restaurant' } }) }
 
         >
           Log In

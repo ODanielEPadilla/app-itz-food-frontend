@@ -33,7 +33,7 @@ export default function MobileNav() {
                         isAuthenticated ? (
                             <MobileNavLinks />
                         ) : (
-                            <Button onClick={()=>loginWithRedirect({ appState: { returnTo: '/user-profile' } })} className="flex-1 font-bold bg-orange-500">
+                            <Button onClick={()=>loginWithRedirect({ appState: { returnTo: '/manage-restaurant' } })} className="flex-1 font-bold bg-orange-500">
                                 LogIn
                             </Button>
                         )
