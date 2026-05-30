@@ -1,4 +1,5 @@
 import type { Order } from "@/api/types";
+import { formatOrderTotal } from "@/lib/orderUtils";
 import { Separator } from "@/components/ui/separator";
 
 type Props = {
@@ -28,7 +29,7 @@ const OrderStatusDetail = ({ order }: Props) => {
       <Separator />
       <div className="flex flex-col">
         <span className="font-bold">Total</span>
-        <span>${(order.totalAmount / 100).toFixed(2)}</span>
+        <span>{formatOrderTotal(order.totalAmount)}</span>
       </div>
     </div>
   );

@@ -81,7 +81,7 @@ export function useGetOrders() {
   });
 }
 
-export function useGetRestaurantOrders() {
+export function useGetRestaurantOrders(enabled = true) {
   const { getAccessTokenSilently } = useAuth0();
 
   const getRestaurantOrdersRequest = async (): Promise<Order[]> => {
@@ -103,6 +103,7 @@ export function useGetRestaurantOrders() {
   return useQuery<Order[], Error>({
     queryKey: ["restaurant-orders"],
     queryFn: getRestaurantOrdersRequest,
+    enabled,
     refetchInterval: 5000,
   });
 }

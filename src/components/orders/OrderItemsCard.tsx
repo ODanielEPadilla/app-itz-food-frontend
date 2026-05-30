@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import type { Order, OrderStatus } from "@/api/types";
 import { useUpdateRestauranteOrder } from "@/api/OrderApi";
 import { ORDER_STATUS } from "../../../config/order-status-config";
+import { formatOrderTotal } from "@/lib/orderUtils";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
 import { Badge } from "@/components/ui/badge";
@@ -43,7 +44,7 @@ function OrderItemsCard({ order }: Props) {
   };
 
   return (
-    <Card className="mb-2">
+    <Card className="mb-4 border border-gray-200 shadow-sm">
       <CardHeader>
         <CardTitle className="grid md:grid-cols-4 gap-4 justify-between mb-3">
           <div>
@@ -63,7 +64,7 @@ function OrderItemsCard({ order }: Props) {
           <div>
             Costo total:
             <span className="ml-2 font-normal">
-              ${(order.totalAmount / 100).toFixed(2)}
+              {formatOrderTotal(order.totalAmount)}
             </span>
           </div>
         </CardTitle>
@@ -88,8 +89,8 @@ function OrderItemsCard({ order }: Props) {
             value={status}
             onValueChange={(value) => handleStatusChange(value as OrderStatus)}
           >
-            <SelectTrigger id={`status-${order._id}`}>
-              <SelectValue placeholder="Status" />
+            <SelectTrigger id={`status-${order._id}`} className="w-full max-w-md bg-white">
+              <SelectValue placeholder="Selecciona estatus" />
             </SelectTrigger>
             <SelectContent position="popper" className="bg-white">
               {ORDER_STATUS.map((statusOption, key) => (

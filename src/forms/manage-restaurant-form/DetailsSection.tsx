@@ -24,7 +24,7 @@ export default function DetailsSection() {
                         name="restaurantName"
                         render={({ field, fieldState }) => (
                             <Field data-invalid={fieldState.invalid}>
-                                <FieldLabel>Nombre del restaurante</FieldLabel>
+                                <FieldLabel>Nombre</FieldLabel>
                                 <Input
                                 {...field}
                                 id="restaurantName"
@@ -99,7 +99,7 @@ export default function DetailsSection() {
                                 <Field data-invalid={fieldState.invalid}
                                        className='max-w-[25% md:max-w-[50%]'
                                        >
-                                    <FieldLabel>Precio de entrega</FieldLabel>
+                                    <FieldLabel>Precio de entrega ($ pesos)</FieldLabel>
                                     <Input
                                     {...field}
                                     id="deliveryPrice"

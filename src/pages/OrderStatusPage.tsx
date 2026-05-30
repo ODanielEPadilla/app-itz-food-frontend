@@ -36,7 +36,7 @@ export default function OrderStatusPage() {
     <div className="space-y-10">
       {orders.map((order) => (
         <div
-          className="flex flex-col space-y-10 bg-gray-50 p-10 rounded-lg"
+          className="flex flex-col space-y-10 bg-gray-50 p-10 rounded-lg border border-gray-200"
           key={order._id}
         >
           <OrderStatusHeader order={order} />

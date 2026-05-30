@@ -41,7 +41,8 @@ export default function ManageRestaurantForm({
     if (!restaurant) return;
 
     form.reset({
-      restaurantName: restaurant.restaurantName,
+      restaurantName:
+        restaurant.restaurantName || restaurant.restauranteName || "",
       city: restaurant.city,
       country: restaurant.country,
       deliveryPrice: restaurant.deliveryPrice.toString(),

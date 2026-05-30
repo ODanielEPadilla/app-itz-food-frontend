@@ -30,10 +30,12 @@ function OrderStatusHeader({ order }: Props) {
 
   return (
     <>
-      <h1 className="text-2xl font-bold tracking-tighter flex flex-col gap-5 md:flex-row md:justify-between">
-        <span> Order Status: {getOrderStatusInfo().label}</span>
+      <h1 className="text-2xl font-bold tracking-tighter flex flex-col gap-5 md:flex-row md:justify-between md:items-center">
+        <span>Order Status: {getOrderStatusInfo().label}</span>
         <OrderStatusMessage status={getOrderStatusInfo().value} />
-        <span> Expected by: {getExpectedDelivery()}</span>
+        <span className="text-base font-semibold">
+          Expected by: {getExpectedDelivery()}
+        </span>
       </h1>
       <Progress
         className="animate-pulse bg-orange-500"
