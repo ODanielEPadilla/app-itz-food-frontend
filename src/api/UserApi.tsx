@@ -85,14 +85,20 @@ export function useUpdateUser() {
 }
 
 export function useGetUser() {
-  const { getAccessTokenSilently } = useAuth0();
+  const { getAccessTokenSilently, isAuthenticated } = useAuth0();
 
   const getUserRequest = async (): Promise<BackEndUser> => {
-    const accessToken = await getAccessTokenSilently({
-      authorizationParams: {
-        audience: import.meta.env.VITE_AUTH0_AUDIENCE,
-      },
-    });
+    let accessToken: string;
+    try {
+      accessToken = await getAccessTokenSilently({
+        authorizationParams: {
+          audience: import.meta.env.VITE_AUTH0_AUDIENCE,
+        },
+      });
+    } catch (error) {
+      console.error("Error al obtener token de Auth0:", error);
+      throw new Error("AUTH_TOKEN_ERROR");
+    }
 
     const res = await fetch(`${API_BASE_URL}/api/user`, {
       method: "GET",
@@ -101,6 +107,10 @@ export function useGetUser() {
         "Content-Type": "application/json",
       },
     });
+
+    if (res.status === 404) {
+      throw new Error("USER_NOT_FOUND");
+    }
 
     if (!res.ok) {
       throw new Error("Error al obtener datos del usuario");
@@ -112,5 +122,10 @@ export function useGetUser() {
   return useQuery({
     queryKey: ["user"],
     queryFn: getUserRequest,
+    enabled: isAuthenticated,
+    retry: (failureCount, error) => {
+      if (error.message === "USER_NOT_FOUND") return false;
+      return failureCount < 1;
+    },
   });
 }

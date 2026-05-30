@@ -35,7 +35,7 @@ export default function AuthCallBackPage() {
           });
         },
         onError: () => {
-          navigate("/manage-restaurant", {
+          navigate(appState?.returnTo ?? "/manage-restaurant", {
             replace: true,
           });
         },

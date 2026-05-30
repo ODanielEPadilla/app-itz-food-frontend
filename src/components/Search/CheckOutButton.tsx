@@ -1,3 +1,4 @@
+import { useEffect, useRef } from "react";
 import { useAuth0 } from "@auth0/auth0-react";
 import { Button } from "@/components/ui/button";
 import { useLocation } from "react-router-dom";
@@ -11,7 +12,8 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import UserProfileForm, { type UserFormData } from "@/forms/user-profile-form/UserProfileForm";
-import { useGetUser } from "@/api/UserApi";
+import { useCreateUser, useGetUser } from "@/api/UserApi";
+import type { BackEndUser } from "@/api/types";
 
 type Props = {
   onCheckOut: (useFormData: UserFormData) => void;
@@ -25,8 +27,22 @@ export default function CheckOutButton({ onCheckOut, disabled }: Props) {
     loginWithRedirect,
     user,
   } = useAuth0();
-  const { data: getUser, isLoading: isGetUserLoading } = useGetUser();
+  const { data: getUser } = useGetUser();
+  const createUserRequest = useCreateUser();
   const { pathname } = useLocation();
+  const ensuredUserInDb = useRef(false);
+
+  useEffect(() => {
+    if (!isAuthenticated || !user?.sub || !user?.email || ensuredUserInDb.current) {
+      return;
+    }
+
+    ensuredUserInDb.current = true;
+    createUserRequest.mutate({
+      auth0Id: user.sub,
+      email: user.email,
+    });
+  }, [isAuthenticated, user, createUserRequest]);
 
   const onLogin = async () => {
     await loginWithRedirect({
@@ -44,9 +60,18 @@ export default function CheckOutButton({ onCheckOut, disabled }: Props) {
     );
   }
 
-  if (isAuthLoading || !getUser || isGetUserLoading) {
+  if (isAuthLoading) {
     return <LoadingButton />;
   }
+
+  const profileUser: BackEndUser = getUser ?? {
+    _id: "",
+    email: user?.email ?? "",
+    name: "",
+    address: "",
+    city: "",
+    country: "",
+  };
 
   return (
     <Dialog>
@@ -68,8 +93,8 @@ export default function CheckOutButton({ onCheckOut, disabled }: Props) {
         </DialogHeader>
         <UserProfileForm
           getUser={{
-            ...getUser,
-            email: getUser.email || user?.email || "",
+            ...profileUser,
+            email: profileUser.email || user?.email || "",
           }}
           onSave={onCheckOut}
           title="Confirmar detalles de entrega"
