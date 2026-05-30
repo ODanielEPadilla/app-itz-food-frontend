@@ -1,4 +1,5 @@
 import { CircleUserRound, Menu } from "lucide-react";
+import { Link } from "react-router-dom";
 import { Sheet, SheetContent, SheetDescription, SheetTitle, SheetTrigger } from "./ui/sheet";
 import { Separator } from "./ui/separator";
 import { Button } from "./ui/button";
@@ -31,7 +32,15 @@ export default function MobileNav() {
                 <SheetDescription className="flex flex-col gap-4">
                     {
                         isAuthenticated ? (
-                            <MobileNavLinks />
+                            <>
+                              <Link
+                                to="/order-status"
+                                className="font-bold hover:text-orange-500 mx-2"
+                              >
+                                Listado de Órdenes
+                              </Link>
+                              <MobileNavLinks />
+                            </>
                         ) : (
                             <Button onClick={()=>loginWithRedirect({ appState: { returnTo: '/manage-restaurant' } })} className="flex-1 font-bold bg-orange-500">
                                 LogIn

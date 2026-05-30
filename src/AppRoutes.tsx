@@ -39,15 +39,6 @@ const AppRoutes = () => {
         }
       />
 
-      <Route
-        path="/order-status"
-        element={
-          <Layout showHero={false}>
-            <OrderStatusPage />
-          </Layout>
-        }
-      />
-
       <Route element={<ProtectedRoute />}>
         <Route
           path="/user-profile"
@@ -63,6 +54,15 @@ const AppRoutes = () => {
           element={
             <Layout>
               <ManageRestaurantPage />
+            </Layout>
+          }
+        />
+
+        <Route
+          path="/order-status"
+          element={
+            <Layout showHero={false}>
+              <OrderStatusPage />
             </Layout>
           }
         />
