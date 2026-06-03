@@ -29,7 +29,19 @@ export const createRestaurantRequest = async (
   if (!response.ok) {
     const errorText = await response.text();
     console.error("Error al crear restaurante:", response.status, errorText);
-    throw new Error("Error al crear restaurante");
+    let message = "Error al crear restaurante";
+    try {
+      const parsed = JSON.parse(errorText) as {
+        message?: string;
+        details?: string;
+      };
+      message = parsed.details
+        ? `${parsed.message ?? "Error"}: ${parsed.details}`
+        : (parsed.message ?? message);
+    } catch {
+      if (errorText) message = errorText;
+    }
+    throw new Error(message);
   }
 
   return response.json();
@@ -55,6 +67,10 @@ export function useGetRestaurante() {
       }
     );
 
+    if (response.status === 404) {
+      return null;
+    }
+
     if (!response.ok) {
       throw new Error("Error al obtener el restaurante");
     }
@@ -65,6 +81,7 @@ export function useGetRestaurante() {
   return useQuery({
     queryKey: ["restaurants"],
     queryFn: getRestaurante,
+    retry: false,
   });
 }
 

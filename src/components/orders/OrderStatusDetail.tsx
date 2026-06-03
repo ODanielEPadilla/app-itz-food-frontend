@@ -1,5 +1,5 @@
 import type { Order } from "@/api/types";
-import { formatOrderTotal } from "@/lib/orderUtils";
+import { formatDeliveryAddress, formatOrderTotal } from "@/lib/orderUtils";
 import { Separator } from "@/components/ui/separator";
 
 type Props = {
@@ -12,9 +12,7 @@ const OrderStatusDetail = ({ order }: Props) => {
       <div className="flex flex-col">
         <span className="font-bold">Entregar a:</span>
         <span>{order.deliveryDetails.name}</span>
-        <span>
-          {order.deliveryDetails.address}, {order.deliveryDetails.city}
-        </span>
+        <span>{formatDeliveryAddress(order.deliveryDetails)}</span>
       </div>
       <div className="flex flex-col">
         <span className="font-bold">Tu orden</span>

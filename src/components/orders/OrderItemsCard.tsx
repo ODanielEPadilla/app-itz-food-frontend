@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import type { Order, OrderStatus } from "@/api/types";
 import { useUpdateRestauranteOrder } from "@/api/OrderApi";
 import { ORDER_STATUS } from "../../../config/order-status-config";
-import { formatOrderTotal } from "@/lib/orderUtils";
+import { formatDeliveryAddress, formatOrderTotal } from "@/lib/orderUtils";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
 import { Badge } from "@/components/ui/badge";
@@ -54,7 +54,7 @@ function OrderItemsCard({ order }: Props) {
           <div>
             Dirección de entrega:
             <span className="ml-2 font-normal">
-              {order.deliveryDetails.address}, {order.deliveryDetails.city}
+              {formatDeliveryAddress(order.deliveryDetails)}
             </span>
           </div>
           <div>

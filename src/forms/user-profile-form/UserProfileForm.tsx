@@ -12,9 +12,11 @@ const formSchema = z.object({
     email: z.string().email('Email inválido').optional(),
     name: z.string().nonempty('El nombre debe de ser requerido')
             .min(3, 'El nombre debe de tener al menos 3 caracteres'),
-    address: z.string().nonempty('Dirección debe ser requerida'),
-    city: z.string().nonempty('Ciudad debe ser requerida'),
-    country: z.string().nonempty('País debe ser requerido')
+    address: z
+      .string()
+      .min(5, "Escribe la calle y número (mínimo 5 caracteres)"),
+    city: z.string().min(2, "Ciudad debe tener al menos 2 caracteres"),
+    country: z.string().min(2, "País debe tener al menos 2 caracteres"),
 }); // Fin de formSchema
 
 export type UserFormData = z.infer<typeof formSchema>;
@@ -72,7 +74,9 @@ export default function UserProfileForm({
             <CardHeader>
                 <CardTitle>{title}</CardTitle>
             <CardDescription>
-                Consulta y cambia la informacion de tu perfil aqui
+                {title === "Confirmar detalles de entrega"
+                  ? "Confirma nombre y dirección completa para la entrega (calle, ciudad y país)."
+                  : "Consulta y cambia la informacion de tu perfil aqui"}
             </CardDescription>
             </CardHeader>
             <CardContent>
@@ -140,12 +144,12 @@ export default function UserProfileForm({
                             <Field data-invalid={fieldState.invalid}
                                     className='flex-1'
                             >
-                                <FieldLabel>Dirección</FieldLabel>
+                                <FieldLabel>Dirección de entrega</FieldLabel>
                                 <Input 
                                    {...field} 
                                    id="address"
                                    aria-invalid={fieldState.invalid}
-                                   placeholder="Ingresa tu dirección"
+                                   placeholder="Ej: Carr. Panamericana Km 7 La Escondida"
                                    className='bg-white'
                                 />
                                 { fieldState.invalid && (
@@ -172,7 +176,7 @@ export default function UserProfileForm({
                                    {...field} 
                                    id="city"
                                    aria-invalid={fieldState.invalid}
-                                   placeholder="Ingresa tu ciudad"
+                                   placeholder="Ej: Zacatecas, ZACATECAS"
                                    className='bg-white'
                                 />
                                 { fieldState.invalid && (
@@ -200,7 +204,7 @@ export default function UserProfileForm({
                                    {...field} 
                                    id="country"
                                    aria-invalid={fieldState.invalid}
-                                   placeholder="Ingresa tu país"
+                                   placeholder="Ej: México"
                                    className='bg-white'
                                 />
                                 { fieldState.invalid && (

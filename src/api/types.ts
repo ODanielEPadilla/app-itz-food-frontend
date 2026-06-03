@@ -96,6 +96,7 @@ export type Order = {
     name: string;
     address: string;
     city: string;
+    country: string;
     email: string;
   };
   totalAmount: number;
